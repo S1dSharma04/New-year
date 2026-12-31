@@ -1,0 +1,9 @@
+// Prepares the CC0 Poly Haven photos: night grade, crops, and photos.js with everything embedded
+import sharp from 'sharp'; import fs from 'fs'; const D = process.argv[2] + '/source/', O = process.argv[2] + '/photos.js', src = D + 'shanghai_bund.jpg';
+async function grade(x, y, w, h, W, H, q) { const { data, info } = await sharp(src, { limitInputPixels: false }).extract({ left: x, top: y, width: w, height: h }).resize(W, H).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0; i < data.length; i += 3) { let [r, g, b] = [0, 1, 2].map(c => (data[i + c] / 255) ** 2.2); const mag = Math.max(0, Math.min(r, b) - g); r -= mag * .75; b -= mag * .3; g += mag * .12;
+    const L = .25 * r + .6 * g + .15 * b, k = (L / (L + .34)) ** 1.9 * 3.2, sh = Math.max(0, 1 - L * 3.2), q = [r, g, b].map(v => L + (v - L) * .85), t = [1 - .55 * sh, 1 - .28 * sh, 1 + .25 * sh]; for (let c = 0; c < 3; c++) { const v = Math.max(0, q[c]) * k * t[c]; data[i + c] = Math.round(255 * (v / (1 + v)) ** (1 / 2.2)); } }
+  return sharp(data, { raw: info }).jpeg({ quality: q, mozjpeg: true }).toBuffer(); }
+const u = v => 'data:image/jpeg;base64,' + v.toString('base64'), pic = (f, q) => sharp(D + f).resize(1024).jpeg({ quality: q, mozjpeg: true }).toBuffer();
+const [sky, line, road, norm] = await Promise.all([grade(0, 0, 8192, 2048, 2048, 512, 80), grade(3277, 1352, 3031, 696, 2800, 643, 82), pic('aerial_asphalt_01_diff_2k.jpg', 72), pic('aerial_asphalt_01_nor_gl_2k.jpg', 78)]);
+fs.writeFileSync(O, `// Photos: Shanghai Bund and Aerial Asphalt 01 from Poly Haven (CC0), regraded\nself.PHOTOS = ${JSON.stringify({ sky: u(sky), line: u(line), road: u(road), norm: u(norm) })};\n`); fs.writeFileSync(D + 'line.jpg', line); console.log([sky, line, road, norm].map(b => b.length / 1000 | 0), 'KB');

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Happy New Year 2027</title>
+<meta name="claude:search" content="A New Year 2027 greeting from Siddhant Sharma: a film of about 70 seconds that plays by itself, cut to the beat of two songs. Real car models, mostly G-Wagons and Suzuki Fronx, race down a wet highway at midnight, form 2026 in light rain, then burst apart and form 2027. Many camera angles, gold and blue fireworks over a photographed skyline, and a final climb into the sky with the wish Happy New Year 2027 from Siddhant Sharma. Music needs one tap in most browsers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Krona+One&display=swap">
+<style>
+:root{--bg:#0a0908;--ink:#f3ece2;--dim:#b3a898;--red:#ff4a36;--lamp:#ffe2b0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Krona One",Figtree,sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+#show{position:sticky;top:0;height:100svh;min-height:420px;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+#show canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#wish{position:absolute;inset:clamp(40px,17%,170px) 16px auto;text-align:center;pointer-events:none;opacity:0;transform:scale(.94);transition:opacity 1.4s,transform 2.4s cubic-bezier(.1,.7,.2,1)}
+#wish::before{content:"";position:absolute;inset:-70px -10px;z-index:-1;background:radial-gradient(closest-side,#000b,#0007 55%,#0000)}
+.final #wish{opacity:1;transform:none}
+#wish h1{font-size:clamp(24px,4vw,56px);letter-spacing:.12em;text-transform:uppercase;color:#ffdc9a;text-shadow:0 0 28px #ffb45a88,0 2px 18px #000}
+#wish .yr{margin:.02em 0 0;max-width:none;font:400 clamp(84px,14vw,210px)/1 "Krona One",Figtree,sans-serif;letter-spacing:.05em;color:#ffe9bd;-webkit-text-stroke:2px #ffc668;text-shadow:0 0 12px #ffb03c,0 0 42px #ff8a1ccc,0 0 110px #ff7a0c88}
+#wish p{margin:14px auto 0;max-width:60ch;text-wrap:balance;font-size:clamp(16px,1.6vw,20px);text-shadow:0 0 12px #000,0 0 4px #000}
+#foot{position:absolute;inset:auto 16px max(20px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:12px;pointer-events:none}
+#cap{margin:0;min-height:1.6em;text-align:center;text-shadow:0 0 10px #000,0 0 3px #000}
+#foot div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+button,.btn{display:inline-flex;align-items:center;pointer-events:auto;min-height:44px;padding:9px 20px;border:1px solid #ffffff3d;border-radius:99px;background:#0a0908c9;color:var(--ink);font:600 16px/1.4 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--lamp)}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+#fire{background:var(--red);border-color:var(--red);color:#180300;display:none}
+.ready #fire{display:inline-flex}.ready #again{display:none}
+#show::before,#show::after{content:"";position:absolute;z-index:3;left:0;right:0;height:7%;background:#000;transition:transform .5s cubic-bezier(.2,.7,.2,1);pointer-events:none}#show::before{top:0;transform:translateY(-101%)}#show::after{bottom:0;transform:translateY(101%)}#foot{transition:opacity .5s}.cine #foot div:not(:hover,:focus-within){opacity:.45}#foot div{transition:opacity .5s}#show.cine::before,#show.cine::after{transform:none}
+#stage{height:100svh;position:relative}
+.cine #cap{opacity:1}
+#wish .from{margin:.35em auto 0;font:400 clamp(20px,3.1vw,44px)/1.25 "Krona One",Figtree,sans-serif;color:#ffe2b0;text-shadow:0 0 22px #ff9a2c99,0 2px 14px #000}
+footer{border-top:1px solid #ffffff22;padding:28px max(5vw,16px) 48px;color:var(--dim);font-size:15px}
+footer p{max-width:75ch;margin:0 auto 10px}
+a{color:var(--lamp)}
+#fx{z-index:4;pointer-events:none}#foot,#wish,#note{z-index:5}
+#bar{position:absolute;z-index:6;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--red),var(--lamp));transform:scaleX(0);transform-origin:0 0}
+.w{display:inline-block;white-space:nowrap}.l{display:inline-block;opacity:0;transform:translateY(-.7em) rotate(-14deg) scale(.6);transition:transform .8s cubic-bezier(.2,1.7,.4,1),opacity .35s;transition-delay:calc(var(--i)*45ms)}
+.final #wish .l{opacity:1;transform:none}
+.final #wish .w{animation:float 5s ease-in-out infinite}.w:nth-child(2){animation-delay:-1.6s!important}.w:nth-child(3){animation-delay:-3.2s!important}
+@keyframes float{50%{transform:translateY(-.07em)}}
+.final #wish h1{animation:warm 4s ease-in-out infinite}@keyframes warm{50%{text-shadow:0 0 46px #ffb45acc,0 2px 18px #000}}
+#count{margin:0;font-weight:600;color:var(--lamp);text-shadow:0 0 10px #000,0 0 3px #000}#count b{display:inline-flex;margin-left:8px;font-size:22px;line-height:1.2;overflow:hidden;vertical-align:bottom}#count span{display:inline-block;width:.64em;text-align:center}#count .c{width:.34em;animation:blink 1s steps(2,jump-none) infinite}@keyframes blink{50%{opacity:.35}}
+#big{position:absolute;z-index:6;inset:0;display:grid;place-items:center;pointer-events:none;font:400 clamp(110px,30vw,380px)/1 "Krona One",Figtree,sans-serif;color:var(--lamp);text-shadow:0 0 60px #ff8a2acc;opacity:0}
+#big.hit{animation:hit 1s cubic-bezier(.1,.8,.2,1)}#big.last{animation-duration:2.6s;font-size:clamp(80px,24vw,340px)}@keyframes hit{0%{opacity:0;transform:scale(1.9)}22%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:scale(.8)}}
+button,.btn{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,1.8,.4,1),border-color .2s,box-shadow .3s}button:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 8px 26px #ffb45a40}button:active,.btn:active{transform:scale(.95)}
+.rip{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#ffe2b088;animation:rip .7s ease-out forwards;pointer-events:none}@keyframes rip{to{transform:scale(26);opacity:0}}
+.ready #fire{animation:beat 1.3s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.07);box-shadow:0 0 34px #ff4a36aa}}
+.lit #down::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid var(--lamp);border-width:0 2px 2px 0;rotate:45deg;animation:nod 1.4s ease-in-out infinite}@keyframes nod{50%{translate:0 5px}}
+#load{position:absolute;z-index:9;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;background:var(--bg);transition:opacity .8s,transform 1s cubic-bezier(.7,0,.2,1)}.go #load{opacity:0;transform:scale(1.25);pointer-events:none}
+#load p{margin:0;font:400 clamp(56px,15vw,150px)/1.1 "Krona One",Figtree,sans-serif;display:flex;height:1.1em;overflow:hidden}#load p span{display:block;animation:roll 2.2s cubic-bezier(.7,0,.2,1) infinite alternate}@keyframes roll{0%,25%{transform:none}75%,100%{transform:translateY(-1.1em)}}#load p span i{display:block;font-style:normal}#load p span i+i{color:var(--red)}
+#road{width:min(70vw,420px);height:4px;border-radius:4px;background:#ffffff1c;overflow:hidden}#road i{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,var(--lamp) 0 26px,#0000 26px 44px);transform:translateX(calc(var(--p,8%) - 100%));transition:transform .5s}
+footer{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .9s cubic-bezier(.1,.7,.2,1)}footer.in{opacity:1;transform:none}
+@media(max-width:520px){.lit #count{display:none}ul{grid-template-columns:1fr 1fr;gap:22px 14px}#wish h1{font-size:clamp(22px,6.6vw,34px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#wish,#note,.l,footer{transform:none}.l,footer{opacity:1}}
+</style></head><body>
+<div id="stage"><div id="show">
+  <div id="load" role="status" aria-label="Loading"><p aria-hidden="true">202<span><i>6</i><i>7</i></span></p><div id="road"><i></i></div></div>
+  <canvas id="fx" aria-hidden="true"></canvas><div id="bar"></div><div id="big" aria-hidden="true"></div>
+  <div id="wish" aria-live="polite"><h1>Happy New Year</h1><p class="yr">2027</p><p class="from">from Siddhant Sharma</p></div>
+  <div id="foot"><p id="count" hidden>2027 begins in<b></b></p><p id="cap">Starting the engines…</p>
+    <div><button id="again">Play again</button><button id="mute" aria-pressed="false">Tap for music</button></div></div>
+</div></div>
+<footer id="end"><p>3D cars from Sketchfab, simplified and recoloured, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: <a href="https://sketchfab.com/3d-models/abb6d6f2c141452ea7590e2891acd60b">2023 Suzuki Fronx</a> by tonielpro520, <a href="https://sketchfab.com/3d-models/e5e2a1d2238048a1a494b3df983c16bb">Mercedes-Benz G63 AMG</a> by Black Snow, <a href="https://sketchfab.com/3d-models/b277d6b6109845ffb3cc5de325e71948">2024 BMW iX</a> by DisneyCars, <a href="https://sketchfab.com/3d-models/b351c436890f4198b6aae86ffc9b0222">2024 Mercedes-Benz EQS 580</a> by DisneyCars, <a href="https://sketchfab.com/3d-models/c5be588ea33d44cc8d2690ffdba389a4">Volvo EX30</a> by LagzDesign, <a href="https://sketchfab.com/3d-models/36999e25cf854948be95459eda809a10">2021 Kia Niro</a> by Xeeter, <a href="https://sketchfab.com/3d-models/cd094d03f7684809900a929a9c88c8db">Audi A8 Custom 2018</a> by everhard, <a href="https://sketchfab.com/3d-models/3f6118da005a457a9ce6d737e5d1e37d">Lexus LC-500</a> by Socksthecat, <a href="https://sketchfab.com/3d-models/9e25a389d96c41f6be2ee63c430d4c30">Toyota GR GT</a> by JUSTGAME, <a href="https://sketchfab.com/3d-models/3051714dba91468f9d3f4f15305c2541">2021 Tata Safari</a> by BHP3D.</p><p>Skyline: <a href="https://polyhaven.com/a/shanghai_bund">Shanghai Bund</a>, and road surface: <a href="https://polyhaven.com/a/aerial_asphalt_01">Aerial Asphalt 01</a>, both from Poly Haven (CC0). Music: “It’s a New Year” by richardshekari and “Just a minute” by 2sonmoa (crusadope), shortened. A personal greeting, not connected with any car maker.</p></footer>
+<script src="three.min.js"></script><script>document.getElementById("road").style.setProperty("--p","18%")</script><script src="photos.js"></script><script>document.getElementById("road").style.setProperty("--p","35%")</script><script src="cars.js"></script><script src="moves.js"></script><script src="cars3d.js"></script><script>document.getElementById("road").style.setProperty("--p","92%")</script><script src="car3d.js"></script><script src="fireworks.js"></script><script src="crackers.js"></script><script src="music.js"></script><script src="sound.js"></script><script src="scene.js"></script><script src="ui.js"></script>
+</body></html>
