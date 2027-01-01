@@ -3,7 +3,7 @@
   const $ = i => document.getElementById(i), show = $('show'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, pick = a => a[Math.random() * a.length | 0];
   // Letters drop in one by one
   for (const h of document.querySelectorAll('#wish h1,#wish .yr,#wish .from')) { const t = h.textContent; h.setAttribute('role', 'text'); h.setAttribute('aria-label', t); h.textContent = ''; let i = 0; for (const w of t.split(' ')) { const b = document.createElement('span'); b.className = 'w'; b.ariaHidden = 'true'; for (const c of w) { const s = document.createElement('span'); s.className = 'l'; s.style.setProperty('--i', i++); s.textContent = c; b.append(s); } h.append(b, ' '); } }
-  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { document.body.classList.add('go'); setTimeout(() => $('load')?.remove(), 1200); }, calm ? 0 : 500)));
+  const open = () => { document.body.classList.add('go'); setTimeout(() => $('load')?.remove(), 1200); }; if (self.NewYear) addEventListener('filmstart', open, { once: true }); else open();
   // Sparks drawn over the show
   const cv = $('fx'), g = cv.getContext('2d'); let parts = [], run = false, last = 0;
   const size = () => { const r = Math.min(devicePixelRatio || 1, 1.5); cv.width = show.clientWidth * r; cv.height = show.clientHeight * r; g.setTransform(r, 0, 0, r, 0, 0); }; new ResizeObserver(size).observe(show); size();
